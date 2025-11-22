@@ -1,0 +1,1337 @@
+html<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Sabores Únicos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --accent-color: #a8dadc;
+            --dark-color: #1d3557;
+            --light-color: #f1faee;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            padding: 1rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .product-body {
+            padding: 1.5rem;
+        }
+        
+        .ingredients-list {
+            margin-bottom: 1rem;
+        }
+        
+        .ingredient {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .preparation {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .social-section {
+            background-color: var(--dark-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .social-title {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+        
+        .social-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rappi-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #00b14f;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        .rappi-link:hover {
+            background-color: #009c44;
+        }
+        
+        .rappi-logo {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        .inventory-total {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .total-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SABORES ÚNICOS</div>
+        <div class="tagline">Los mejores perros calientes y hamburguesas de la ciudad</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#perros-calientes">Perros Calientes</a></li>
+            <li><a href="#hamburguesas">Hamburguesas</a></li>
+            <li><a href="#inventario">Valor del Inventario</a></li>
+            <li><a href="#redes-sociales">Redes Sociales</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <h2 class="section-title" id="perros-calientes">Nuestros Perros Calientes</h2>
+        
+        <div class="products-grid">
+            <!-- Perro Clásico -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Perro Clásico</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan para perro</span>
+                            <span>80g - $800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salchicha</span>
+                            <span>100g - $2,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa de tomate</span>
+                            <span>20g - $300</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Mostaza</span>
+                            <span>15g - $200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Mayonesa</span>
+                            <span>20g - $250</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Papas chips</span>
+                            <span>30g - $800</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la salchicha a la parrilla. Calentar el pan. Colocar la salchicha en el pan y agregar las salsas en orden: mayonesa, salsa de tomate, mostaza. Finalmente, decorar con papas chips trituradas.</p>
+                    </div>
+                    <div class="price">Precio: $12,500</div>
+                </div>
+            </div>
+            
+            <!-- Perro Queso y Tocino -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Perro Queso y Tocino</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan para perro</span>
+                            <span>80g - $800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salchicha</span>
+                            <span>100g - $2,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tocino</span>
+                            <span>40g - $1,800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Queso cheddar</span>
+                            <span>50g - $1,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa de tomate</span>
+                            <span>15g - $225</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla caramelizada</span>
+                            <span>30g - $600</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la salchicha y el tocino. Calentar el pan. Colocar la salchicha, agregar el tocino crujiente, queso cheddar derretido, cebolla caramelizada y finalmente la salsa de tomate.</p>
+                    </div>
+                    <div class="price">Precio: $15,000</div>
+                </div>
+            </div>
+            
+            <!-- Perro Especial Vegetal -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Perro Especial Vegetal</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan integral</span>
+                            <span>80g - $1,000</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salchicha vegetal</span>
+                            <span>100g - $3,200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Pimientos asados</span>
+                            <span>40g - $900</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla morada</span>
+                            <span>30g - $450</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tomate</span>
+                            <span>40g - $500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa de aguacate</span>
+                            <span>40g - $1,200</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la salchicha vegetal. Tostar el pan integral. Colocar la salchicha, agregar los pimientos asados, cebolla morada en rodajas, tomate fresco y finalizar con la salsa de aguacate.</p>
+                    </div>
+                    <div class="price">Precio: $14,000</div>
+                </div>
+            </div>
+            
+            <!-- Perro Mexicano -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Perro Mexicano</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan para perro</span>
+                            <span>80g - $800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salchicha</span>
+                            <span>100g - $2,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Guacamole</span>
+                            <span>60g - $1,800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa picante</span>
+                            <span>20g - $400</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Nachos triturados</span>
+                            <span>30g - $700</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Jalapeños</span>
+                            <span>20g - $500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Crema agria</span>
+                            <span>25g - $600</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la salchicha. Calentar el pan. Colocar la salchicha, agregar una capa generosa de guacamole, salsa picante, jalapeños en rodajas, crema agria y finalmente los nachos triturados.</p>
+                    </div>
+                    <div class="price">Precio: $16,000</div>
+                </div>
+            </div>
+            
+            <!-- Perro BBQ -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Perro BBQ</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan para perro</span>
+                            <span>80g - $800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salchicha</span>
+                            <span>100g - $2,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa BBQ</span>
+                            <span>40g - $900</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla frita</span>
+                            <span>30g - $700</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Queso cheddar</span>
+                            <span>40g - $1,200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tocino</span>
+                            <span>30g - $1,350</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la salchicha y el tocino. Calentar el pan. Colocar la salchicha, agregar salsa BBQ, cebolla frita crujiente, queso cheddar derretido y trozos de tocino.</p>
+                    </div>
+                    <div class="price">Precio: $15,500</div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="hamburguesas">Nuestras Hamburguesas</h2>
+        
+        <div class="products-grid">
+            <!-- Hamburguesa Clásica -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Hamburguesa Clásica</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan de hamburguesa</span>
+                            <span>100g - $1,200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Carne de res</span>
+                            <span>150g - $4,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Lechuga</span>
+                            <span>30g - $400</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tomate</span>
+                            <span>40g - $500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla</span>
+                            <span>25g - $300</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsas (kétchup, mostaza)</span>
+                            <span>40g - $600</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la carne a la parrilla al punto deseado. Tostar el pan. Armar la hamburguesa colocando la carne, lechuga, tomate en rodajas, cebolla y las salsas.</p>
+                    </div>
+                    <div class="price">Precio: $16,000</div>
+                </div>
+            </div>
+            
+            <!-- Hamburguesa BBQ -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Hamburguesa BBQ</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan de hamburguesa</span>
+                            <span>100g - $1,200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Carne de res</span>
+                            <span>150g - $4,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa BBQ</span>
+                            <span>50g - $1,125</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla caramelizada</span>
+                            <span>40g - $800</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Queso cheddar</span>
+                            <span>50g - $1,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tocino</span>
+                            <span>40g - $1,800</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la carne y el tocino. Tostar el pan. Armar la hamburguesa colocando la carne, salsa BBQ, cebolla caramelizada, queso cheddar derretido y tocino crujiente.</p>
+                    </div>
+                    <div class="price">Precio: $19,500</div>
+                </div>
+            </div>
+            
+            <!-- Hamburguesa Tocino -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Hamburguesa Tocino</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan de hamburguesa</span>
+                            <span>100g - $1,200</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Carne de res</span>
+                            <span>150g - $4,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tocino</span>
+                            <span>60g - $2,700</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Queso americano</span>
+                            <span>50g - $1,300</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Lechuga</span>
+                            <span>25g - $330</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tomate</span>
+                            <span>35g - $440</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Mayonesa</span>
+                            <span>30g - $375</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar la carne y el tocino hasta que esté crujiente. Tostar el pan. Armar la hamburguesa colocando la carne, queso americano derretido, tocino, lechuga, tomate y mayonesa.</p>
+                    </div>
+                    <div class="price">Precio: $18,500</div>
+                </div>
+            </div>
+            
+            <!-- Hamburguesa Vegetariana -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Hamburguesa Vegetariana</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan integral</span>
+                            <span>100g - $1,500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Medallón vegetal</span>
+                            <span>150g - $4,000</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Lechuga</span>
+                            <span>30g - $400</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tomate</span>
+                            <span>40g - $500</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Cebolla morada</span>
+                            <span>25g - $375</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Aguacate</span>
+                            <span>50g - $1,250</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa especial vegana</span>
+                            <span>30g - $750</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar el medallón vegetal a la parrilla. Tostar el pan integral. Armar la hamburguesa colocando el medallón, lechuga, tomate, cebolla morada, aguacate en rodajas y la salsa especial vegana.</p>
+                    </div>
+                    <div class="price">Precio: $17,000</div>
+                </div>
+            </div>
+            
+            <!-- Hamburguesa Doble Carne -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3>Hamburguesa Doble Carne</h3>
+                </div>
+                <div class="product-body">
+                    <div class="ingredients-list">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredient">
+                            <span>Pan de hamburguesa</span>
+                            <span>120g - $1,440</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Carne de res (x2)</span>
+                            <span>300g - $9,000</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Queso cheddar (x2)</span>
+                            <span>100g - $3,000</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tocino</span>
+                            <span>50g - $2,250</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Lechuga</span>
+                            <span>40g - $530</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Tomate</span>
+                            <span>50g - $625</span>
+                        </div>
+                        <div class="ingredient">
+                            <span>Salsa especial</span>
+                            <span>50g - $900</span>
+                        </div>
+                    </div>
+                    <div class="preparation">
+                        <h4>Preparación:</h4>
+                        <p>Cocinar las dos carnes y el tocino. Tostar el pan. Armar la hamburguesa colocando una carne, queso cheddar, la segunda carne, más queso cheddar, tocino, lechuga, tomate y la salsa especial.</p>
+                    </div>
+                    <div class="price">Precio: $24,500</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="inventory-total" id="inventario">
+            <h2>Valor Total del Inventario</h2>
+            <p>Considerando 10 unidades de cada producto en inventario:</p>
+            <div class="total-value">$1,755,000 COP</div>
+        </div>
+    </div>
+    
+    <div class="social-section" id="redes-sociales">
+        <h2 class="social-title">Síguenos en nuestras redes sociales</h2>
+        <div class="social-links">
+            <a href="https://twitter.com" class="social-link" target="_blank">
+                <i class="fab fa-twitter social-icon"></i>
+                <span>Twitter</span>
+            </a>
+            <a href="https://facebook.com" class="social-link" target="_blank">
+                <i class="fab fa-facebook social-icon"></i>
+                <span>Facebook</span>
+            </a>
+            <a href="https://instagram.com" class="social-link" target="_blank">
+                <i class="fab fa-instagram social-icon"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="https://wa.me/573001234567" class="social-link" target="_blank">
+                <i class="fab fa-whatsapp social-icon"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="https://t.me/saboresunicos" class="social-link" target="_blank">
+                <i class="fab fa-telegram social-icon"></i>
+                <span>Telegram</span>
+            </a>
+            <a href="https://youtube.com" class="social-link" target="_blank">
+                <i class="fab fa-youtube social-icon"></i>
+                <span>YouTube</span>
+            </a>
+            <a href="mailto:contacto@saboresunicos.com" class="social-link" target="_blank">
+                <i class="fas fa-envelope social-icon"></i>
+                <span>Gmail</span>
+            </a>
+        </div>
+        <a href="https://rappi.com" class="rappi-link" target="_blank">
+            <i class="fas fa-shopping-bag rappi-logo"></i>
+            Pedir por Rappi
+        </a>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Sabores Únicos - Todos los derechos reservados</p>
+        <p>Dirección: Calle 123 #45-67, Bogotá, Colombia | Teléfono: +57 300 123 4567</p>
+    </footer>
+</body>
+</html>
+index/* styles.css */
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #f1faee;
+    --accent-color: #a8dadc;
+    --dark-color: #1d3557;
+    --light-color: #f1faee;
+    --text-color: #333;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, var(--primary-color), #c1121f);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
+
+.logo {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+/* Navigation */
+nav {
+    background-color: var(--dark-color);
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+nav a:hover::before {
+    left: 100%;
+}
+
+nav a:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+    transform: translateY(-2px);
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    margin: 3rem 0 2rem;
+    color: var(--dark-color);
+    position: relative;
+    padding-bottom: 1rem;
+    font-size: 2.2rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-header {
+    background: linear-gradient(135deg, var(--dark-color), #2a4d7a);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+}
+
+.product-header h3 {
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.product-body {
+    padding: 1.8rem;
+}
+
+/* Ingredients List */
+.ingredients-list h4 {
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+}
+
+.ingredient {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed #e0e0e0;
+    transition: var(--transition);
+}
+
+.ingredient:hover {
+    background-color: rgba(168, 218, 220, 0.1);
+    padding-left: 0.5rem;
+    border-radius: 4px;
+}
+
+.ingredient span:first-child {
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.ingredient span:last-child {
+    font-weight: 600;
+    color: var(--primary-color);
+    background: rgba(230, 57, 70, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Preparation Section */
+.preparation {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    border-left: 4px solid var(--accent-color);
+}
+
+.preparation h4 {
+    color: var(--dark-color);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.preparation h4::before {
+    content: '👨‍🍳';
+    font-size: 1.2rem;
+}
+
+.preparation p {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Price */
+.price {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(168, 218, 220, 0.1));
+    border-radius: 10px;
+    border: 2px dashed var(--primary-color);
+}
+
+/* Inventory Total */
+.inventory-total {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-top: 3rem;
+    text-align: center;
+    border: 2px solid var(--accent-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.inventory-total::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+}
+
+.inventory-total h2 {
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.inventory-total p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.total-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-top: 1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, var(--primary-color), #c1121f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Social Media Section */
+.social-section {
+    background: linear-gradient(135deg, var(--dark-color), #14213d);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    position: relative;
+}
+
+.social-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+    background-size: cover;
+}
+
+.social-title {
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    position: relative;
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.social-link:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.social-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.7rem;
+    transition: var(--transition);
+}
+
+.social-link:hover .social-icon {
+    transform: scale(1.2);
+}
+
+/* Rappi Link */
+.rappi-link {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #00b14f, #009c44);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 2rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 177, 79, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.rappi-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.rappi-link:hover::before {
+    left: 100%;
+}
+
+.rappi-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 177, 79, 0.5);
+}
+
+.rappi-logo {
+    font-size: 1.6rem;
+    margin-right: 0.8rem;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #14213d, #0d1b2a);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2.2rem;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    nav li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    nav a {
+        display: block;
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        margin: 2rem 0 1.5rem;
+    }
+    
+    .social-links {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .inventory-total {
+        padding: 2rem 1.5rem;
+    }
+    
+    .total-value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .product-body {
+        padding: 1.2rem;
+    }
+    
+    .social-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .ingredient {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .ingredient span:last-child {
+        align-self: flex-end;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Print Styles */
+@media print {
+    nav, .social-section, .rappi-link, footer {
+        display: none;
+    }
+    
+    .product-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .container {
+        max-width: 100%;
+        margin: 0;
+    }
+}
